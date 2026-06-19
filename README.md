@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# Gymbro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Gymbro is a responsive workout tracker for logging routines, exercises, sets, reps, weights, training time, and progress charts.
 
-Currently, two official plugins are available:
+Production app: https://gymbro.juanjosegalvizrozo3.workers.dev
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Responsive React app for desktop and mobile.
+- Exercise database seeded through Cloudflare D1 migrations.
+- Push, Pull, and Legs routine tracking.
+- Workout drafts that keep running if the page is refreshed or reopened.
+- Set logging with weight, unit, reps, RIR, completion, and failure flags.
+- Routine editor for adding, removing, and reordering exercises.
+- Custom exercise and routine creation.
+- Progress charts and workout history from completed sessions.
+- Cancel active workout flow that excludes cancelled sessions from stats.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- Hono
+- Cloudflare Workers
+- Cloudflare D1
+- Recharts
+- Vitest
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Local Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Checks
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm test
+npm run lint
+npm run build
 ```
+
+## Cloudflare
+
+The app expects a D1 database binding named `DB` and an `APP_TOKEN` secret for API access.
+
+```bash
+npm run db:local
+npm run deploy
+```
+
+Do not commit `.dev.vars`, `.wrangler`, `dist`, or other local/generated files.
