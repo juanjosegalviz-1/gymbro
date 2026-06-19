@@ -1,0 +1,12 @@
+{
+  "name": "GYMBRO - Progreso de entrenamiento",
+  "short_name": "GYMBRO",
+  "description": "Rutinas, series, pesos y progreso de fuerza.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b09",
+  "theme_color": "#090b09",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
